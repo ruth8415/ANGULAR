@@ -1,0 +1,13 @@
+@for(task of tasks(); track task.id) {
+  <app-task-card [task]="task" (delelteTask)="onDeleteTask($event)" (updateTask)="onTaskUpdated($event)"></app-task-card>
+} @empty {
+  <div class="empty-state">
+    <p>All done! You don't have any tasks at the moment.</p>
+    <button (click)="addTask()">Add your first task</button>
+  </div>
+}
+
+@if(isAddingTask()) {
+  <app-add-task (taskSaved)="closeAddTask()"></app-add-task>
+}
+<button (click)="addTask()">Add</button>

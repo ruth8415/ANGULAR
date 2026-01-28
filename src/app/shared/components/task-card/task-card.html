@@ -1,0 +1,24 @@
+<div class="task-card">
+  <div class="task-header">
+    <h3 class="task-title">{{ task().title }}</h3>
+
+    <select #prioritySelect (change)="updateField(task().id,{priority: prioritySelect.value})">
+      @for(option of priorities; track option) {
+      <option [value]="option" [selected]="option === task().priority">{{ option }}</option>
+      }
+    </select>
+
+    <select #statusSelect (change)="updateField(task().id,{status: statusSelect.value})">
+      @for(option of statuses; track option) {
+      <option [value]="option" [selected]="option === task().status">{{ option }}</option>
+      }
+    </select>
+
+  </div>
+  <div class="task-details">
+    <p class="task-description">{{ task().description }}</p>
+    <p class="task-due-date">Due: {{ task().created_at }}</p>
+  </div>
+
+  <button (click)="onDelete()">Delete</button>
+</div>
